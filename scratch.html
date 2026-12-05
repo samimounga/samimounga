@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Travel Journal</title>
+  <link rel="stylesheet" href="custom2.css">
+</head>
+<body>
+
+  <div class="banner">
+    <h1>My Travel Journal</h1>
+    <p>Places I've been and where I'm going next</p>
+  </div>
+
+  <div class="navbar">
+    <a href="#places">My top places</a>
+    <a href="#video">Video</a>
+    <a href="#data">Travel data</a>
+    <a href="#bucket">Bucket list</a>
+    <a href="budget-app.html">Trip budget planner</a>
+    <!-- Link back to your professional (Bootstrap) pages. Change index.html if your home page has another name. -->
+    <a href="../index.html">Back to my professional site</a>
+  </div>
+
+  <div class="content">
+
+    <!-- Ordered list with an unordered list nested inside -->
+    <div class="card" id="places">
+      <h2><h2>My dream destinations</h2>
+      <ol>
+        <li> New Zealand
+          <ul>
+            <li>Want to eat: a classic Kiwi pavlova
+            <li>Want to see: Milford Sound and its fjords
+            <li>Want to do: hike the Tongariro Alpine Crossing
+          </ul>
+        </li>
+        <li>Tokyo, Japan
+          <ul>
+            <li>Want to eat: fresh ramen and sushi
+            <li>Want to see: Shibuya Crossing and the temples of Asakusa
+            <li>Want to do: ride the bullet train
+          </ul>
+        </li>
+        <li>Brazil
+          <ul>
+            <li>Want to eat: feijoada, the national dish
+            <li>Want to see: Christ the Redeemer in Rio de Janeiro
+            <li>Want to do: visit Iguazu Falls
+          </ul>
+        </li>
+      </ol>
+      <!-- Your own photo: save it as trip1.jpg inside an "images" folder next to this file -->
+      <img src="images/trip1.jpg" alt="A photo from one of my trips" width="600">
+    </div>
+
+    <!-- YouTube embed: replace VIDEO_ID with the part after "v=" in a YouTube link -->
+    <div class="card" id="video">
+      <h2>A video that makes me want to pack a bag</h2>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/=QjisC1Aj-rA"
+              title="Travel video" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <!-- Tableau: on Tableau Public open a viz, click Share, copy the Embed code, paste it below -->
+    <div class="card" id="data">
+      <h2>Travel by the numbers</h2>
+      <div class='tableauPlaceholder' id='viz1796493477375' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Bu&#47;BusinessTravelHotelDashboard&#47;Home&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='BusinessTravelHotelDashboard&#47;Home' /><param name='tabs' value='yes' /><param name='toolbar' value='no' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Bu&#47;BusinessTravelHotelDashboard&#47;Home&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1796493477375');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='1666px';vizElement.style.height='891px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+    </div>
+
+    <div class="card" id="bucket">
+      <h2>My bucket list</h2>
+      <p>I would like to go to Rome, Italy to visit the temple and to check out the colosseum. I think Italy is a beautiful country and seeing the temple and the history of it would be cool.</p>
+      <p><a href="#places">Back up to my top places</a></p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>Planning a trip? Try my <a href="budget-app.html">trip budget planner</a>.</p>
+  </div>
+
+</body>
+</html>

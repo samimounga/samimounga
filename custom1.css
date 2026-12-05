@@ -1,0 +1,6 @@
+/* custom1.css - small touches layered on top of the Bootstrap theme */
+.hero { background-color: #1f3a4d; color: #ffffff; padding: 80px 0; }
+.hero .lead { color: #dce6ec; }
+.section-title { border-bottom: 3px solid #f2c94c; display: inline-block; padding-bottom: 4px; margin-bottom: 24px; }
+.job-dates { color: #5c6f7c; font-size: 0.95rem; }
+.footer-bar { background-color: #1f3a4d; color: #ffffff; padding: 20px 0; margin-top: 48px; }

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Budget Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14283b;
+    --paper: #eef3f6;
+    --ticket: #fffdf6;
+    --teal: #0b7a7c;
+    --gold: #f2c94c;
+    --over: #b3261e;
+    --ok: #1b6e3c;
+    --line: #c9d6de;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 16px 60px;
+    background: var(--paper); color: var(--ink);
+    font-family: "Work Sans", Arial, sans-serif; line-height: 1.5;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { padding: 28px 0 8px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+  h1 { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(2rem, 6vw, 3.2rem); margin: 0; font-weight: 400; line-height: 1.1; }
+  header p { margin: 6px 0 0; max-width: 46ch; }
+  .back { color: var(--teal); font-weight: 600; }
+
+  .trip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;
+    background: var(--ink); color: #fff; padding: 18px; border-radius: 10px; margin: 20px 0;
+  }
+  .trip label { display: block; font-size: .85rem; margin-bottom: 4px; }
+  .trip input { width: 100%; padding: 8px 10px; border-radius: 6px; border: 2px solid transparent; font: inherit; }
+  .trip input:focus, .card input:focus { outline: none; border-color: var(--gold); }
+
+  .compare { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 24px; }
+  .compare h2 { margin: 0 0 12px; font-size: 1.2rem; }
+  .bar-row { display: grid; grid-template-columns: 130px 1fr 90px; gap: 10px; align-items: center; margin: 8px 0; font-size: .95rem; }
+  .bar-track { background: var(--paper); border-radius: 5px; height: 22px; position: relative; overflow: hidden; }
+  .bar { height: 100%; background: var(--teal); border-radius: 5px; transition: width .35s; }
+  .bar.cheapest { background: var(--ok); }
+  .bar.over { background: var(--over); }
+  .bar-row b { text-align: right; }
+  .note { font-size: .88rem; margin: 10px 0 0; }
+
+  .tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--ticket); border-radius: 12px; border: 1px solid var(--line);
+    border-top: 8px solid var(--gold); padding: 18px; position: relative;
+  }
+  .card-head { display: flex; gap: 8px; align-items: center; }
+  .card-head input { font-family: "DM Serif Display", Georgia, serif; font-size: 1.5rem; flex: 1; min-width: 0; border: 2px solid transparent; border-bottom-color: var(--line); background: transparent; padding: 2px 4px; color: var(--ink); }
+  .remove { background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; padding: 4px 9px; color: var(--ink); font: inherit; }
+  .remove:hover { background: var(--over); color: #fff; border-color: var(--over); }
+  .row { display: grid; grid-template-columns: 1fr 100px; gap: 10px; align-items: center; margin: 10px 0; }
+  .row small { display: block; color: #4a5f70; }
+  .card input[type=number], .card .extra-name { width: 100%; padding: 6px 8px; border: 2px solid var(--line); border-radius: 6px; font: inherit; background: #fff; color: var(--ink); }
+  .extra { display: grid; grid-template-columns: 1fr 90px 32px; gap: 8px; margin: 8px 0; }
+  .extra button { border: none; background: none; cursor: pointer; font-size: 1.1rem; color: var(--over); }
+  .add-extra { background: none; border: 2px dashed var(--teal); color: var(--teal); border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; font-weight: 600; width: 100%; margin-top: 4px; }
+  .perf { border-top: 2px dashed var(--line); margin: 16px -18px 14px; position: relative; }
+  .perf::before, .perf::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; background: var(--paper); border-radius: 50%; }
+  .perf::before { left: -11px; } .perf::after { right: -11px; }
+  .total { font-family: "DM Serif Display", Georgia, serif; font-size: 2.2rem; line-height: 1; }
+  .sub { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: .92rem; flex-wrap: wrap; }
+  .status { margin-top: 10px; font-weight: 600; }
+  .status.good { color: var(--ok); } .status.bad { color: var(--over); }
+
+  .add-dest { margin-top: 24px; background: var(--teal); color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+  .add-dest:hover { background: var(--ink); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  @media (max-width: 560px) { .bar-row { grid-template-columns: 90px 1fr 70px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Trip Budget Planner</h1>
+      <p>Price out each destination, compare totals side by side, and see which trips fit your budget.</p>
+    </div>
+    <a class="back" href="scratch.html">Back to my travel page</a>
+  </header>
+
+  <section class="trip" aria-label="Trip settings">
+    <div><label for="travelers">Travelers</label><input id="travelers" type="number" min="1" value="2"></div>
+    <div><label for="nights">Nights</label><input id="nights" type="number" min="1" value="7"></div>
+    <div><label for="budget">Total budget ($)</label><input id="budget" type="number" min="0" value="4000"></div>
+  </section>
+
+  <section class="compare" aria-live="polite">
+    <h2>Destination comparison</h2>
+    <div id="bars"></div>
+    <p class="note" id="verdict"></p>
+  </section>
+
+  <section class="tickets" id="tickets"></section>
+  <button class="add-dest" id="addDest">+ Add a destination</button>
+</div>
+
+<script>
+  var dests = [
+    { name: "Lisbon, Portugal", flight: 850, lodging: 110, food: 45, activities: 300, transport: 120, extras: [{ n: "Day trip to Sintra", v: 80 }] },
+    { name: "Tokyo, Japan", flight: 1250, lodging: 140, food: 55, activities: 400, transport: 200, extras: [] },
+    { name: "Zion National Park, USA", flight: 0, lodging: 150, food: 40, activities: 100, transport: 90, extras: [{ n: "Park pass", v: 35 }] }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return "$" + Math.round(n).toLocaleString(); };
+  var val = function (id) { return Math.max(0, parseFloat($(id).value) || 0); };
+
+  function calc(d) {
+    var t = Math.max(1, val("travelers")), n = Math.max(1, val("nights"));
+    var extras = d.extras.reduce(function (s, e) { return s + e.v; }, 0);
+    return d.flight * t + d.lodging * n + d.food * t * (n + 1) + d.activities + d.transport + extras;
+  }
+
+  var fields = [
+    ["flight", "Flight", "per person, round trip"],
+    ["lodging", "Lodging", "per night, whole group"],
+    ["food", "Food", "per person, per day"],
+    ["activities", "Activities", "total for the trip"],
+    ["transport", "Local transport", "total for the trip"]
+  ];
+
+  function render() {
+    $("tickets").innerHTML = dests.map(function (d, i) {
+      var rows = fields.map(function (f) {
+        return '<div class="row"><label for="f' + i + f[0] + '">' + f[1] + '<small>' + f[2] + '</small></label>' +
+          '<input id="f' + i + f[0] + '" type="number" min="0" value="' + d[f[0]] + '" data-i="' + i + '" data-k="' + f[0] + '"></div>';
+      }).join("");
+      var ex = d.extras.map(function (e, j) {
+        return '<div class="extra"><input class="extra-name" aria-label="Extra cost name" value="' + e.n.replace(/"/g, "&quot;") + '" data-i="' + i + '" data-j="' + j + '" data-k="n">' +
+          '<input type="number" min="0" aria-label="Extra cost amount" value="' + e.v + '" data-i="' + i + '" data-j="' + j + '" data-k="v">' +
+          '<button aria-label="Remove extra cost" data-rx="' + i + '" data-j="' + j + '">&times;</button></div>';
+      }).join("");
+      return '<article class="card"><div class="card-head"><input aria-label="Destination name" value="' + d.name.replace(/"/g, "&quot;") + '" data-i="' + i + '" data-k="name">' +
+        '<button class="remove" data-rm="' + i + '" aria-label="Remove destination">Remove</button></div>' + rows + ex +
+        '<button class="add-extra" data-ax="' + i + '">+ Add your own cost</button>' +
+        '<div class="perf"></div><div class="total" id="t' + i + '"></div>' +
+        '<div class="sub"><span id="pp' + i + '"></span><span id="pd' + i + '"></span></div><div class="status" id="s' + i + '"></div></article>';
+    }).join("");
+    update();
+  }
+
+  function update() {
+    var budget = val("budget"), t = Math.max(1, val("travelers")), n = Math.max(1, val("nights"));
+    var totals = dests.map(calc);
+    dests.forEach(function (d, i) {
+      $("t" + i).textContent = money(totals[i]);
+      $("pp" + i).textContent = money(totals[i] / t) + " per person";
+      $("pd" + i).textContent = money(totals[i] / (n + 1)) + " per day";
+      var diff = budget - totals[i], s = $("s" + i);
+      s.className = "status " + (diff >= 0 ? "good" : "bad");
+      s.textContent = diff >= 0 ? money(diff) + " under budget" : money(-diff) + " over budget";
+    });
+    var max = Math.max.apply(null, totals.concat([budget, 1])), min = Math.min.apply(null, totals);
+    $("bars").innerHTML = dests.length ? dests.map(function (d, i) {
+      var cls = totals[i] > budget ? "over" : (totals[i] === min ? "cheapest" : "");
+      return '<div class="bar-row"><span>' + (d.name || "Unnamed").replace(/</g, "&lt;") + '</span><div class="bar-track"><div class="bar ' + cls + '" style="width:' + (totals[i] / max * 100) + '%"></div></div><b>' + money(totals[i]) + '</b></div>';
+    }).join("") : "<p>Add a destination to start comparing.</p>";
+    var within = totals.filter(function (x) { return x <= budget; }).length;
+    $("verdict").textContent = dests.length
+      ? within + " of " + dests.length + " destinations fit your " + money(budget) + " budget. Green is the cheapest, red is over budget."
+      : "";
+  }
+
+  document.addEventListener("input", function (e) {
+    var el = e.target, i = el.dataset.i, k = el.dataset.k;
+    if (i !== undefined && k) {
+      var isNum = el.type === "number";
+      var v = isNum ? Math.max(0, parseFloat(el.value) || 0) : el.value;
+      if (el.dataset.j !== undefined) dests[i].extras[el.dataset.j][k] = v; else dests[i][k] = v;
+    }
+    update();
+  });
+
+  document.addEventListener("click", function (e) {
+    var d = e.target.dataset;
+    if (d.rm !== undefined) dests.splice(d.rm, 1);
+    else if (d.ax !== undefined) dests[d.ax].extras.push({ n: "Souvenirs", v: 0 });
+    else if (d.rx !== undefined) dests[d.rx].extras.splice(d.j, 1);
+    else if (e.target.id === "addDest") dests.push({ name: "New destination", flight: 0, lodging: 100, food: 40, activities: 0, transport: 0, extras: [] });
+    else return;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
